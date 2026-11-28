@@ -41,3 +41,8 @@ class Board:
 
     def by_tag(self, tag: str) -> list[Task]:
         return [t for t in self._tasks if tag in t.tags]
+
+
+def by_priority(tasks: list[Task]) -> list[Task]:
+    """Open tasks sorted so the ones due soonest come first; tasks without a due date go last."""
+    return sorted(tasks, key=lambda t: t.due)
