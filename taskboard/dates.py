@@ -33,4 +33,6 @@ def format_due(due: date, today: date) -> str:
 def next_weekday(start: date, weekday: int) -> date:
     """Next date after `start` that falls on `weekday` (Mon=0)."""
     ahead = (weekday - start.weekday()) % 7
+    if ahead == 0:
+        ahead = 7
     return start + timedelta(days=ahead)
